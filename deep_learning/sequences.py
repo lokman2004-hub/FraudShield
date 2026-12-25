@@ -7,7 +7,7 @@ from deep_learning.preprocessing import COLONNE_DATE
 def construire_sequences(
     transactions: pd.DataFrame,
     X: np.ndarray,
-    longueur_max: int = 10,
+    longueur_max: int = 10, *, traces: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Construire une séquence LSTM par transaction, dans l’ordre du CSV."""
     if len(transactions) != len(X):
@@ -38,6 +38,8 @@ def construire_sequences(
         for cible, fin in zip(indices, fins_historiques):
             debut = max(0, fin - (longueur_max - 1))
             precedents = indices[debut:fin]
+            if traces is not None:
+                traces[int(cible)] = [*precedents.tolist(), int(cible)]
             nombre_precedents = len(precedents)
 
             sequences[cible, :nombre_precedents] = X[precedents]

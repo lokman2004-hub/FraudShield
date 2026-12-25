@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+.workspace,
+.workspace * {
+  box-sizing: border-box;
+}

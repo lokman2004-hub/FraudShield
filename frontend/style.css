@@ -1,0 +1,246 @@
+@scope (.workspace .alert-detail) {
+  * {
+    box-sizing: border-box;
+  }
+  a,
+  button,
+  .row,
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  a {
+    display: inline-flex;
+    color: #086871;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  a svg {
+    width: 18px;
+  }
+  :scope {
+    margin: auto;
+    padding: 44px 4%;
+    max-width: 1520px;
+  }
+  h1,
+  h2 {
+    margin: 0 0 18px;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  small,
+  p,
+  label {
+    color: #50647a;
+  }
+  small {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+  }
+  section {
+    background: white;
+    padding: 24px;
+    border: 1px solid #dfe6ee;
+    border-radius: 15px;
+    margin: 18px 0;
+    min-width: 0;
+    box-shadow: 0 3px 10px #14294004;
+  }
+  .pair {
+    display: grid;
+    gap: 16px;
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pair section {
+    margin: 0;
+  }
+  .row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .row h2 {
+    margin: 0;
+  }
+  .scroll {
+    overflow: auto;
+    margin: 20px 0;
+  }
+  i {
+    display: block;
+    background: #087c86;
+    height: 8px;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #cbd7e4;
+    border-radius: 8px;
+    padding: 9px;
+    max-width: 100%;
+    background: white;
+  }
+  button {
+    background: #096873;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover {
+    background: #10434c;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .filters {
+    flex-wrap: wrap;
+    align-items: end;
+    font-size: 14px;
+  }
+  .filters a {
+    padding: 8px;
+  }
+  label input,
+  select {
+    display: block;
+    margin-top: 6px;
+  }
+  label {
+    min-width: 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf1f6;
+  }
+  th,
+  tr:hover {
+    background: #f4f7fb;
+  }
+  b,
+  [role="alert"] {
+    color: #993d12;
+    background: #fff1e4;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+  summary {
+    cursor: pointer;
+    padding: 14px 0;
+    border-top: 1px solid #edf1f6;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 42% 1fr 72px;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .bar div {
+    background: #eef3f7;
+  }
+  @media (max-width: 1080px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    :scope {
+      margin: auto;
+      padding: 24px 3%;
+    }
+  }
+  @media (max-width: 720px) {
+    section {
+      padding: 16px;
+    }
+    .row {
+      font-size: 13px;
+    }
+    button {
+      padding: 10px;
+    }
+    .bar {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+  }
+  @media (max-width: 720px) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+      white-space: normal;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr {
+      border: 1px solid #dfe6ee;
+      border-radius: 10px;
+      margin: 10px 0;
+      padding: 10px;
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 0;
+    }
+    td:before {
+      color: #52667c;
+    }
+    td:nth-child(1):before {
+      content: "Achat";
+    }
+    td:nth-child(2):before {
+      content: "Montant";
+    }
+    td:nth-child(3):before {
+      content: "Catégorie";
+    }
+    td:nth-child(4):before {
+      content: "Score AE";
+    }
+    td:nth-child(5):before {
+      content: "Score LSTM";
+    }
+    td:nth-child(6):before {
+      content: "Déclencheur";
+    }
+    td:last-child {
+      border: none;
+    }
+    td a {
+      padding: 6px 0;
+    }
+  }
+}

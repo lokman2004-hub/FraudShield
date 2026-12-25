@@ -36,7 +36,7 @@ class AnalyseurFraude:
         self.lstm.load_state_dict(self.config_lstm["poids"])
         self.lstm.eval()
 
-    def analyser(self, transactions: pd.DataFrame) -> pd.DataFrame:
+    def analyser(self, transactions: pd.DataFrame, *, traces=None) -> pd.DataFrame:
         resultats, X = preparer_transactions(transactions, self.parametres)
 
         # Seul l’autoencodeur utilise l’heure ramenée entre 0 et 1.
@@ -45,7 +45,7 @@ class AnalyseurFraude:
         X_ae[:, indice_heure] /= self.config_ae["diviseur_heure"]
 
         sequences, longueurs = construire_sequences(
-            resultats, X, longueur_max=self.config_lstm["longueur_max"]
+            resultats, X, traces=traces, longueur_max=self.config_lstm["longueur_max"]
         )
 
         scores_ae = []

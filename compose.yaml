@@ -10,5 +10,17 @@ services:
       test: ["CMD", "pg_isready", "-U", "fraudshield"]
       interval: 2s
       retries: 20
+  # Index documentaire de l'assistant. Port local distinct des autres projets Qdrant.
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports: ["127.0.0.1:56333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/6333"]
+      interval: 2s
+      retries: 20
 volumes:
   pgdata:
+  qdrant_data:

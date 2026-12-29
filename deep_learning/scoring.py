@@ -11,9 +11,7 @@ from deep_learning.sequences import construire_sequences
 
 class AnalyseurFraude:
     def __init__(self, dossier_artifacts: Path):
-        self.parametres = charger_parametres(
-            dossier_artifacts / "pretraitement.json"
-        )
+        self.parametres = charger_parametres(dossier_artifacts / "pretraitement.json")
 
         self.config_ae = torch.load(
             dossier_artifacts / "autoencodeur.pt",
@@ -57,9 +55,7 @@ class AnalyseurFraude:
 
                 entrees_ae = torch.from_numpy(X_ae[lot])
                 reconstruction = self.autoencodeur(entrees_ae)
-                scores_ae.append(
-                    (entrees_ae - reconstruction).square().mean(dim=1)
-                )
+                scores_ae.append((entrees_ae - reconstruction).square().mean(dim=1))
 
                 logits = self.lstm(
                     torch.from_numpy(sequences[lot]),

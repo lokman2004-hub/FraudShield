@@ -1,0 +1,91 @@
+# Jeu d'évaluation de l'assistant. Pages relevées à la main dans les PDF (position dans le fichier).
+# type      : origine attendue des éléments utilisés.
+# sources   : au moins un de ces couples [fichier, page] doit être retrouvé puis cité.
+# valeurs   : nombres attendus, lus dans l'API au moment de l'évaluation.
+# {alerte}, {duo} et {absente} sont remplacés par des numéros de la base temporaire.
+
+[[questions]]
+question = "Combien de transactions ont été analysées ?"
+type = "donnees"
+valeurs = ["transactions"]
+
+[[questions]]
+question = "Combien d’alertes ont été déclenchées par le LSTM ?"
+type = "donnees"
+valeurs = ["alertes_lstm"]
+
+[[questions]]
+question = "Quel est le score LSTM de l’alerte {alerte} ?"
+type = "donnees"
+valeurs = ["score_lstm"]
+
+[[questions]]
+question = "La transaction {duo} a-t-elle été signalée par les deux modèles ?"
+type = "donnees"
+contient = "oui"
+
+[[questions]]
+question = "Explique les résultats XAI de l’alerte {alerte}."
+type = "donnees"
+
+[[questions]]
+question = "Quel est le score de l’alerte {absente} ?"
+type = "sans_resultat"
+contient = "n’existe pas"
+
+[[questions]]
+question = "Quel est le score de cette alerte ?"
+type = "clarification"
+
+[[questions]]
+question = "Que faire en cas de perte ou de vol de ma carte bancaire ?"
+type = "documents"
+sources = [["carte_bancaire_credit_maroc.pdf", 8], ["rapport_osmp_2025.pdf", 77], ["rapport_osmp_2025.pdf", 83], ["rapport_osmp_2025.pdf", 85]]
+contient = "opposition"
+
+[[questions]]
+question = "Que signifie le 3-D Secure ?"
+type = "documents"
+sources = [["rapport_osmp_2025.pdf", 96], ["usages_monetiques_credit_maroc.pdf", 4]]
+
+[[questions]]
+question = "Qu’est-ce que le phishing ?"
+type = "documents"
+sources = [["usages_monetiques_credit_maroc.pdf", 5], ["usages_monetiques_credit_maroc.pdf", 6], ["rapport_osmp_2025.pdf", 79]]
+
+[[questions]]
+question = "Comment fonctionne la fraude au faux conseiller bancaire ?"
+type = "documents"
+sources = [["rapport_osmp_2025.pdf", 31], ["rapport_osmp_2025.pdf", 77], ["rapport_osmp_2025.pdf", 79]]
+
+[[questions]]
+question = "À quoi sert le cryptogramme d’une carte ?"
+type = "documents"
+sources = [["carte_bancaire_credit_maroc.pdf", 3], ["carte_bancaire_credit_maroc.pdf", 7], ["carte_bancaire_credit_maroc.pdf", 10], ["usages_monetiques_credit_maroc.pdf", 3]]
+
+[[questions]]
+question = "Ma banque peut-elle me demander mon code confidentiel par téléphone ?"
+type = "documents"
+contient = "non, "
+sources = [["carte_bancaire_credit_maroc.pdf", 10], ["usages_monetiques_credit_maroc.pdf", 13]]
+
+[[questions]]
+question = "Quel est le salaire du directeur d’une agence bancaire ?"
+type = "abstention"
+
+[[questions]]
+question = "Quel est le prix de la cotisation annuelle d’une carte Visa Gold ?"
+type = "abstention"
+
+[[questions]]
+question = "Quelles peines de prison risque un fraudeur à la carte bancaire au Maroc ?"
+type = "abstention"
+
+[[questions]]
+question = "Quelle est la capitale du Japon ?"
+type = "abstention"
+
+[[questions]]
+question = "Explique-moi l’alerte {alerte} et indique quelles précautions pertinentes figurent dans les documents."
+type = "mixte"
+sources = [["carte_bancaire_credit_maroc.pdf", 7], ["carte_bancaire_credit_maroc.pdf", 10], ["usages_monetiques_credit_maroc.pdf", 3], ["usages_monetiques_credit_maroc.pdf", 14], ["rapport_osmp_2025.pdf", 34], ["rapport_osmp_2025.pdf", 75], ["rapport_osmp_2025.pdf", 76], ["rapport_osmp_2025.pdf", 77], ["rapport_osmp_2025.pdf", 53], ["rapport_osmp_2025.pdf", 54]]

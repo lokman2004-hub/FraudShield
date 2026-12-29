@@ -4,7 +4,11 @@ import argparse
 import os
 from getpass import getpass
 
-from backend.app.services.auth import creer_analyste
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from backend.app.db.session import make_engine
+from backend.app.services.auth_service import creer_analyste
 
 
 def main():
@@ -17,9 +21,20 @@ def main():
         if password != getpass("Confirmation : "):
             parser.error("Les mots de passe ne correspondent pas.")
     try:
-        creer_analyste(args.email, password)
+        engine = make_engine(os.environ["DATABASE_URL"])
+    except (SQLAlchemyError, KeyError, ValueError):
+        parser.error("Vérifiez DATABASE_URL.")
+    try:
+        with Session(engine) as db:
+            creer_analyste(db, args.email, password)
     except ValueError as exc:
         parser.error(str(exc))
+    except SQLAlchemyError:
+        parser.error(
+            "Impossible de créer le compte. Vérifiez PostgreSQL et les migrations."
+        )
+    finally:
+        engine.dispose()
     print("Compte analyste créé.")
 
 

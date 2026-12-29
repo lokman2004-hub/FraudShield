@@ -1,0 +1,22 @@
+# Fiches des documents indexés. Chaque information a été lue dans le document.
+# Laisser une clé absente quand elle n'est pas connue : l'assistant ne l'invente pas.
+# Le nom entre crochets est celui du fichier dans knowledge_base/documents/.
+
+["carte_bancaire_credit_maroc.pdf"]
+titre = "Pour une meilleure utilisation de la carte bancaire"
+organisme = "Bank Al-Maghrib"
+date = "Mai 2022"
+droits = "© Bank Al-Maghrib. Conditions de réutilisation non précisées dans le document."
+
+["rapport_osmp_2025.pdf"]
+titre = "Rapport annuel 2025"
+organisme = "Observatoire de la sécurité des moyens de paiement (Banque de France)"
+date = "Septembre 2026"
+origine = "Site indiqué dans le document : www.observatoire-paiements.fr"
+droits = "Reproduction, même partielle, soumise à autorisation de la Banque de France (page 2 du PDF). Usage local de consultation uniquement."
+
+["usages_monetiques_credit_maroc.pdf"]
+titre = "Guide des mesures de sécurisation des usages monétiques"
+organisme = "Crédit du Maroc"
+origine = "Site indiqué dans le document : www.creditdumaroc.ma"
+droits = "Conditions de réutilisation non précisées dans le document."

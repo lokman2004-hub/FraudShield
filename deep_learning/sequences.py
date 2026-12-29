@@ -7,7 +7,9 @@ from deep_learning.preprocessing import COLONNE_DATE
 def construire_sequences(
     transactions: pd.DataFrame,
     X: np.ndarray,
-    longueur_max: int = 10, *, traces: dict | None = None,
+    longueur_max: int = 10,
+    *,
+    traces: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Construire une séquence LSTM par transaction, dans l’ordre du CSV."""
     if len(transactions) != len(X):
@@ -15,9 +17,7 @@ def construire_sequences(
     if longueur_max < 1:
         raise ValueError("La longueur maximale doit être positive.")
 
-    sequences = np.zeros(
-        (len(X), longueur_max, X.shape[1]), dtype=np.float32
-    )
+    sequences = np.zeros((len(X), longueur_max, X.shape[1]), dtype=np.float32)
     longueurs = np.ones(len(X), dtype=np.int64)
 
     # Chaque transaction commence avec elle-même comme seul achat connu.
